@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+@import "../_app/styles/telegram-theme.css";
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@layer base {
+  a { color: var(--link); }
+}
+
+/* Shared interaction and native scrolling, including portalled dialogs. */
+:where(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+:where(h1, h2, h3, p, .modal__body) { overflow-wrap: anywhere; }
+@media (pointer: fine) and (forced-colors: none) {
+  * { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
+  @supports selector(::-webkit-scrollbar) {
+    * { scrollbar-width: auto; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background: var(--scrollbar-hover); }
+  }
+}
+@media (forced-colors: active), (pointer: coarse) {
+  * { scrollbar-width: auto; scrollbar-color: auto; }
+}
+.modal__dialog, .alert-dialog__dialog {
+  display: flex; flex-direction: column; min-height: 0;
+  overflow: hidden; background: var(--surface); color: var(--foreground);
+  max-height: calc(var(--app-viewport-height, 100dvh) - var(--safe-top) - var(--safe-bottom) - 32px);
+}
+.modal__header, .alert-dialog__header { flex-shrink: 0; padding-right: 60px; }
+.modal__footer, .alert-dialog__footer { flex-shrink: 0; flex-wrap: wrap; }
+.modal__body, .alert-dialog__body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.modal__close-trigger, .alert-dialog__close-trigger { min-width: 44px; min-height: 44px; top: 8px; right: 8px; }
+.modal__footer button, .alert-dialog__footer button { min-width: 44px; min-height: 44px; }
+@media (max-width: 639px) {
+  .modal__backdrop, .alert-dialog__backdrop {
+    top: var(--app-viewport-top, 0px); bottom: auto;
+    height: var(--app-viewport-height, 100dvh);
+  }
+  .modal__container, .alert-dialog__container {
+    height: 100%; width: 100%; padding: var(--safe-top) var(--safe-right) 0 var(--safe-left);
+    justify-content: flex-end;
+  }
+  .modal__dialog, .alert-dialog__dialog {
+    width: 100%; max-width: none; margin: 0; border-radius: 22px 22px 0 0;
+    max-height: calc(var(--app-viewport-height, 100dvh) - var(--safe-top));
+    padding-bottom: max(12px, var(--safe-bottom));
+  }
+  .modal__body, .alert-dialog__body { padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.button { border-radius: 12px; }
+.segmented-control { border-radius: 999px; }
+.segmented-control__thumb,
+.segmented-control .segmented-control__button { border-radius: 999px; }
+.segmented-control__thumb { background: var(--segment-background); }
+.text-accent { color: var(--accent-text); }
+.card { border-radius: 16px; }
+nav a { color: var(--foreground); }
+
+section > h2 { color: var(--section-heading); }

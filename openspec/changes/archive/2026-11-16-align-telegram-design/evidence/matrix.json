@@ -1,0 +1,1485 @@
+{
+  "browser": "157.0.4341.42",
+  "results": [
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 320,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 320,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 320,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 320,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 320,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 320,
+          "height": 660
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 320,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 320,
+          "height": 850
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 320,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 375,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 375,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 375,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 375,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 375,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 375,
+          "height": 620
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 375,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 375,
+          "height": 850
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 375,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 768,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 768,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 768,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 768,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 768,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 448,
+          "height": 608
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 768,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 512,
+          "height": 754
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 768,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 1024,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 1024,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 1024,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 1024,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 1024,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 448,
+          "height": 608
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 1024,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 512,
+          "height": 754
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 1024,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 1440,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 1440,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 1440,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 1440,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 1440,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 448,
+          "height": 608
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 1440,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 512,
+          "height": 754
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "light",
+      "width": 1440,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 320,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 320,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 320,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 320,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 320,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 320,
+          "height": 660
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 320,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 320,
+          "height": 850
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 320,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 375,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 375,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 375,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 375,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 375,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 375,
+          "height": 620
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 375,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 375,
+          "height": 850
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 375,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 768,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 768,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 768,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 768,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 768,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 448,
+          "height": 608
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 768,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 512,
+          "height": 754
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 768,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 448,
+          "height": 608
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 512,
+          "height": 754
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 448,
+          "height": 608
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 512,
+          "height": 754
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 320,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 320,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 320,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 320,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 320,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 320,
+          "height": 640
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 320,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 320,
+          "height": 850
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 320,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 375,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 375,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 375,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 375,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 375,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 375,
+          "height": 600
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 375,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 375,
+          "height": 850
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 375,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 768,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 768,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 768,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 768,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 768,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 448,
+          "height": 608
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 768,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 512,
+          "height": 694
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 768,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1024,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1024,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1024,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1024,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1024,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 448,
+          "height": 608
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1024,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 512,
+          "height": 694
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1024,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 448,
+          "height": 608
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 512,
+          "height": 694
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 320,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 320,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 320,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 320,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 320,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 320,
+          "height": 640
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 320,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 320,
+          "height": 850
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 320,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 375,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 375,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 375,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 375,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 375,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 375,
+          "height": 600
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 375,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 375,
+          "height": 850
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 375,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 768,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 768,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 768,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 768,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 768,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 448,
+          "height": 608
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 768,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 512,
+          "height": 694
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 768,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 448,
+          "height": 608
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 512,
+          "height": 694
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "list",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "text",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "todo",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "finance",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "invite",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 448,
+          "height": 608
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "templates",
+      "overflow": false,
+      "dialog": [
+        {
+          "width": 512,
+          "height": 694
+        }
+      ],
+      "templates": 9,
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "login",
+      "overflow": false,
+      "dialog": [],
+      "errors": []
+    }
+  ]
+}

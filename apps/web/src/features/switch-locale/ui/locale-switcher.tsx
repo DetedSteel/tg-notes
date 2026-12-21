@@ -1,0 +1,38 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { SegmentedControl } from "@/shared/ui";
+import { useLocale, useTranslations } from "next-intl";
+import {
+  isAppLocale,
+  localeCookieName,
+  locales,
+  type AppLocale,
+} from "@/shared/config/i18n";
+
+export function LocaleSwitcher() {
+  const t = useTranslations("locale");
+  const locale = useLocale();
+  const router = useRouter();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  function setLocale(next: AppLocale) {
+    document.cookie = `${localeCookieName}=${next}; path=/; max-age=31536000; SameSite=Lax`;
+    router.refresh();
+  }
+
+  if (!mounted) {
+    return <div className="h-16 w-full" aria-hidden />;
+  }
+
+  return <SegmentedControl
+    value={locale} aria-label={t("label")}
+    options={locales.map(id => ({ id, label: id.toUpperCase() }))}
+    onChange={value => { if (isAppLocale(value)) setLocale(value); }}
+  />;
+}

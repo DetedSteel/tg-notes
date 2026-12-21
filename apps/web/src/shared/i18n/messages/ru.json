@@ -1,0 +1,464 @@
+{
+  "meta": {
+    "title": "TG Notes",
+    "description": "Совместные заметки для Telegram Mini App"
+  },
+  "common": {
+    "loading": "Загрузка…",
+    "error": "Ошибка",
+    "back": "Назад",
+    "confirm": {
+      "cancel": "Отмена",
+      "delete": "Удалить",
+      "ok": "ОК"
+    },
+    "close": "Закрыть"
+  },
+  "notes": {
+    "brand": "TG Notes",
+    "role": {
+      "owner": "владелец",
+      "editor": "редактор",
+      "viewer": "читатель"
+    },
+    "list": {
+      "empty": "Пока нет заметок. Создайте первую.",
+      "emptyPersonal": "Нет личных заметок — здесь только те, где вы один.",
+      "emptyShared": "Нет общих заметок. Пригласите кого-нибудь или примите приглашение.",
+      "new": "Новая заметка",
+      "previewEmpty": "Пустая заметка",
+      "members": "{count} участник(ов)",
+      "loadError": "Не удалось загрузить заметки"
+    },
+    "filters": {
+      "aria": "Фильтр заметок",
+      "all": "Все",
+      "personal": "Личные",
+      "shared": "Общие"
+    },
+    "create": {
+      "defaultTitle": "Новая заметка",
+      "pickTemplate": "Выберите шаблон",
+      "error": "Не удалось создать заметку",
+      "hint": "Выбор шаблона сразу создаст заметку. Название можно изменить позже."
+    },
+    "kinds": {
+      "text": {
+        "name": "Текстовая заметка",
+        "description": "Обычный текст с форматированием, списками и делами прямо в тексте",
+        "defaultTitle": "Новая заметка"
+      },
+      "todo": {
+        "name": "Список дел",
+        "description": "Дела с описанием, сроками, исполнителями и напоминаниями",
+        "defaultTitle": "Список дел"
+      },
+      "shopping": {
+        "name": "Список покупок",
+        "description": "Что купить: количество, цена и итог по корзине",
+        "defaultTitle": "Покупки"
+      },
+      "events": {
+        "name": "События",
+        "description": "План по дням с напоминаниями заранее",
+        "defaultTitle": "События"
+      },
+      "collection": {
+        "name": "Коллекция",
+        "description": "Фильмы, книги, места: статус, оценка и ссылка",
+        "defaultTitle": "Коллекция"
+      },
+      "journal": {
+        "name": "Дневник",
+        "description": "Датированные записи с настроением",
+        "defaultTitle": "Дневник"
+      },
+      "finance": {
+        "name": "Финансы",
+        "description": "Траты по категориям с диаграммой и итогами за период",
+        "defaultTitle": "Бюджет"
+      },
+      "metrics": {
+        "name": "Показатели",
+        "description": "Вес, пробег, сон: числа во времени и график динамики",
+        "defaultTitle": "Показатели"
+      },
+      "habits": {
+        "name": "Привычки",
+        "description": "Регулярные привычки, серии выполнения и календарь отметок",
+        "defaultTitle": "Привычки"
+      }
+    },
+    "items": {
+      "add": "Добавить",
+      "titleLabel": "Название",
+      "titlePlaceholder": "Без названия",
+      "bodyPlaceholder": "Заметки, детали, ссылки…",
+      "toggleDone": "Отметить выполненным",
+      "expand": "Развернуть",
+      "collapse": "Свернуть",
+      "delete": "Удалить",
+      "deleteConfirm": "Удалить этот пункт?",
+      "moveUp": "Выше",
+      "moveDown": "Ниже",
+      "loadError": "Не удалось загрузить пункты",
+      "dueLabel": "Срок",
+      "dueDate": "Дата",
+      "dueTime": "Время",
+      "allDay": "Весь день",
+      "qtyLabel": "Кол-во",
+      "unitLabel": "Ед.",
+      "ratingLabel": "Оценка",
+      "rateTo": "Оценить на {value}",
+      "urlLabel": "Ссылка",
+      "statusLabel": "Статус",
+      "assigneeLabel": "Исполнитель",
+      "assigneeNone": "Не назначен",
+      "categoryLabel": "Категория",
+      "categoryNone": "Без категории",
+      "statuses": {
+        "planned": "Запланировано",
+        "active": "В процессе",
+        "done": "Готово"
+      }
+    },
+    "todo": {
+      "empty": "Дел пока нет. Добавьте первое ниже.",
+      "addPlaceholder": "Новое дело"
+    },
+    "shopping": {
+      "empty": "Список пуст. Добавьте первый товар.",
+      "addPlaceholder": "Что купить",
+      "remaining": "Осталось купить: {count}",
+      "inCart": "В корзине: {count}"
+    },
+    "events": {
+      "empty": "Событий пока нет. Добавьте первое.",
+      "addPlaceholder": "Новое событие",
+      "noDate": "Без даты",
+      "showPast": "Показать прошедшие",
+      "hidePast": "Скрыть прошедшие"
+    },
+    "collection": {
+      "empty": "Коллекция пуста. Добавьте первую запись.",
+      "addPlaceholder": "Что добавить",
+      "filterByStatus": "Фильтр по статусу",
+      "all": "Все"
+    },
+    "journal": {
+      "empty": "Записей пока нет. Начните с сегодняшнего дня.",
+      "addPlaceholder": "О чём этот день",
+      "calendar": "Календарь записей",
+      "written": "{count} из {total} дней",
+      "mood": "Настроение",
+      "moods": {
+        "great": "Отлично",
+        "good": "Хорошо",
+        "okay": "Нормально",
+        "low": "Так себе",
+        "bad": "Плохо"
+      }
+    },
+    "metrics": {
+      "empty": "Показателей пока нет. Добавьте первый.",
+      "addPlaceholder": "Название показателя",
+      "add": "Добавить показатель",
+      "noReadings": "Нет замеров",
+      "newReading": "Значение",
+      "addReading": "Записать значение",
+      "unit": "Единица",
+      "goal": "Цель",
+      "deleteConfirm": "Удалить показатель вместе со всеми замерами?"
+    },
+    "habits": {
+      "empty": "Привычек пока нет. Добавьте первую.",
+      "addPlaceholder": "Название привычки",
+      "add": "Добавить привычку",
+      "streak": "Серия: {count}",
+      "best": "Лучшая: {count}",
+      "progress": "{done} из {target} за период",
+      "markToday": "Отметить сегодня",
+      "markedToday": "Сегодня отмечено",
+      "markDay": "Отметить {date}",
+      "unmarkDay": "Снять отметку {date}",
+      "periodLabel": "Период",
+      "targetLabel": "Сколько раз",
+      "periods": {
+        "day": "В день",
+        "week": "В неделю",
+        "month": "В месяц"
+      },
+      "deleteConfirm": "Удалить привычку вместе со всеми отметками?"
+    },
+    "reminders": {
+      "add": "Напоминание",
+      "edit": "Изменить",
+      "remove": "Удалить",
+      "save": "Сохранить",
+      "cancel": "Отмена",
+      "paused": "Выключено",
+      "frequency": "Как часто",
+      "date": "Дата",
+      "time": "Время",
+      "days": "Дни недели",
+      "monthDay": "День месяца",
+      "leadMinutes": "За сколько минут",
+      "items": "Дела",
+      "itemsHint": "Можно выбрать несколько. Если ничего не выбрать — напомним обо всех открытых.",
+      "itemsAll": "Все открытые дела",
+      "itemCount": "{count} дел",
+      "untitled": "Без названия",
+      "noteLevel": "Несколько дел сразу",
+      "freq": {
+        "once": "Однократно",
+        "before": "Заранее",
+        "daily": "Ежедневно",
+        "weekly": "По дням недели",
+        "monthly": "Ежемесячно"
+      },
+      "every": {
+        "daily": "Каждые N дней",
+        "weekly": "Каждые N недель",
+        "monthly": "Каждые N месяцев"
+      },
+      "weekdays": {
+        "0": "Вс",
+        "1": "Пн",
+        "2": "Вт",
+        "3": "Ср",
+        "4": "Чт",
+        "5": "Пт",
+        "6": "Сб"
+      },
+      "summary": {
+        "once": "Однократно",
+        "before": "За {minutes} мин до начала",
+        "daily": "Каждый день в {time}",
+        "dailyEvery": "Каждые {interval} дн. в {time}",
+        "weekly": "{days} в {time}",
+        "weeklyEvery": "Каждые {interval} нед., {days} в {time}",
+        "monthly": "{day}-го числа в {time}",
+        "monthlyEvery": "Каждые {interval} мес., {day}-го в {time}"
+      }
+    },
+    "finance": {
+      "addExpense": "Добавить трату",
+      "addOperation": "Добавить операцию",
+      "editOperation": "Редактировать операцию",
+      "editRecord": "Редактировать",
+      "saveChanges": "Сохранить",
+      "backToNote": "К заметке",
+      "expense": "Расход",
+      "income": "Доход",
+      "kind": "Тип операции",
+      "color": "Цвет",
+      "icon": "Иконка",
+      "amount": "Сумма",
+      "comment": "Комментарий",
+      "date": "Дата",
+      "category": "Категория",
+      "noCategory": "Без категории",
+      "save": "Записать",
+      "saveExpense": "Записать расход",
+      "saveIncome": "Записать доход",
+      "total": "Всего",
+      "count": "{count} записей",
+      "empty": "Записей за этот период нет",
+      "emptyExpense": "Трат за этот период нет",
+      "emptyIncome": "Доходов за этот период нет",
+      "loadError": "Не удалось загрузить записи",
+      "deleteConfirm": "Удалить эту запись?",
+      "account": "Счёт",
+      "pickAccount": "Выберите счёт",
+      "manageAccounts": "Счета",
+      "newAccount": "Новый счёт",
+      "addAccount": "Добавить счёт",
+      "initialBalance": "Начальный баланс",
+      "spent": "Потрачено: {amount}",
+      "received": "Получено: {amount}",
+      "balance": "Остаток: {amount}",
+      "remaining": "Остаток",
+      "net": "Разница",
+      "deleteAccount": "Удалить счёт",
+      "deleteAccountTitle": "Удалить счёт?",
+      "deleteAccountConfirm": "Операции останутся, но потеряют привязку к нему.",
+      "interestAccount": "Тип счёта",
+      "interestOff": "Обычный",
+      "interestOn": "Вклад",
+      "interestHint": "Доход по ставке записывается сам — каждый день, раз в месяц или в конце срока.",
+      "interestRate": "Ставка, % годовых",
+      "interestPayout": "Когда начислять",
+      "interestPayouts": {
+        "daily": "Каждый день",
+        "monthly": "Каждый месяц",
+        "term": "В конце срока"
+      },
+      "interestStartsOn": "Начало",
+      "interestEndsOn": "Окончание",
+      "interestEndsOnRequired": "Для вклада на срок укажите дату окончания",
+      "interestPending": "Набежало: {amount}",
+      "interestUntil": "до {date}",
+      "interestRateBadge": "{rate}% годовых",
+      "interestIncome": "Проценты",
+      "interestEditHint": "Если сумма не совпала с банком, её можно поправить. Запись останется процентной.",
+      "filterByAccount": "Фильтр по счёту",
+      "allAccounts": "Все счета",
+      "filterByMember": "Фильтр по участнику",
+      "allMembers": "Все",
+      "manageCategories": "Категории",
+      "newCategory": "Новая категория",
+      "addCategory": "Добавить",
+      "archive": "В архив",
+      "unarchive": "Вернуть",
+      "deleteCategory": "Удалить категорию",
+      "deleteCategoryTitle": "Удалить категорию?",
+      "deleteCategoryConfirm": "Записи останутся без категории.",
+      "byCategory": "По категориям",
+      "dynamics": "Динамика",
+      "recent": "Последние записи",
+      "period": {
+        "day": "День",
+        "week": "Неделя",
+        "month": "Месяц"
+      },
+      "range": {
+        "prev": "Раньше",
+        "next": "Позже",
+        "current": "Текущий период"
+      },
+      "accounts": {
+        "cash": "Наличные",
+        "card": "Карта"
+      },
+      "categories": {
+        "groceries": "Продукты",
+        "cafe": "Кафе",
+        "transport": "Транспорт",
+        "home": "Дом",
+        "health": "Здоровье",
+        "fun": "Развлечения",
+        "salary": "Зарплата",
+        "freelance": "Фриланс",
+        "gifts": "Подарки",
+        "investments": "Инвестиции"
+      }
+    },
+    "editor": {
+      "back": "К списку",
+      "save": "Сохранить",
+      "saving": "Сохранение…",
+      "saved": "Сохранено",
+      "savedNotified": "Сохранено · участники уведомлены",
+      "notifyMembers": "Уведомить участников об обновлении",
+      "saveError": "Ошибка сохранения",
+      "notFound": "Заметка не найдена или нет доступа",
+      "titlePlaceholder": "Заголовок",
+      "contentPlaceholder": "Текст заметки. Упомяните участника через @username",
+      "loadingEditor": "Загрузка редактора…",
+      "remind": "Напомнить",
+      "remindPick": "Кому напомнить",
+      "remindAllOpen": "Все открытые дела",
+      "remindError": "Не удалось отправить напоминание",
+      "toolbar": {
+        "aria": "Форматирование текста",
+        "bold": "Жирный",
+        "italic": "Курсив",
+        "underline": "Подчёркнутый",
+        "strike": "Зачёркнутый",
+        "code": "Код",
+        "codeBlock": "Блок кода",
+        "heading2": "Заголовок 2",
+        "heading3": "Заголовок 3",
+        "bulletList": "Маркированный список",
+        "orderedList": "Нумерованный список",
+        "taskList": "Дела",
+        "blockquote": "Цитата"
+      },
+      "meta": "Роль: {role} · участников: {count} · обновлено {date}",
+      "memberLine": "{name} — {role}",
+      "invite": "Пригласить участника",
+      "inviteCopied": "Ссылка-приглашение скопирована",
+      "inviteError": "Не удалось создать приглашение",
+      "inviteLabel": "Приглашение",
+      "delete": "Удалить",
+      "deleteConfirm": "Удалить заметку?"
+    },
+    "inviteDialog": {
+      "title": "Пригласить в заметку",
+      "role": "Роль приглашённого",
+      "usersTitle": "Пользователи бота",
+      "usersLead": "Найдите человека по username Telegram или выберите из тех, с кем уже есть общие заметки.",
+      "searchPlaceholder": "Username, например @ivan",
+      "loading": "Ищем…",
+      "emptyCollaborators": "Пока нет соавторов. Введите точный username того, кто уже запускал бота.",
+      "emptySearch": "Никого не нашли. Нужен точный username человека, который уже пользуется ботом.",
+      "invite": "Пригласить",
+      "alreadyInvited": "Ожидает",
+      "pendingTitle": "Ожидают ответа",
+      "cancel": "Отменить",
+      "contactsTitle": "Контакты Telegram",
+      "contactsLead": "Бот не может написать первым. Выберите чат — приглашение уйдёт от вашего имени.",
+      "shareTelegram": "Отправить в Telegram",
+      "linkTitle": "Ссылка",
+      "linkLead": "Для тех, кто ещё не в Telegram или получит приглашение другим способом.",
+      "copyLink": "Скопировать ссылку",
+      "copied": "Ссылка скопирована",
+      "shared": "Откройте чат и отправьте приглашение",
+      "sent": "Приглашение отправлено {name}. Человек сам решит, присоединяться ли.",
+      "shareText": "Приглашаю в заметку «{title}» в TG Notes",
+      "error": "Не удалось отправить приглашение"
+    },
+    "workspace": "Мои заметки"
+  },
+  "auth": {
+    "logout": "Выйти",
+    "source": {
+      "miniApp": "Mini App",
+      "browser": "Browser"
+    },
+    "login": {
+      "title": "Войти через Telegram",
+      "submit": "Войти через Telegram",
+      "waiting": "Ждём Telegram…",
+      "miniAppFallback": "Авторизация Mini App не удалась — войдите через бота.",
+      "browserHint": "Нажмите кнопку ниже: откроется Telegram, подтвердите вход в боте, и сайт пустит вас автоматически.",
+      "waitingMessage": "Подтвердите вход в Telegram. Эта страница дождётся подтверждения.",
+      "waitingHint": "Откроется бот @{bot}. Нажмите Start / Запустить — и вернитесь сюда.",
+      "expired": "Ссылка для входа истекла. Нажмите кнопку ещё раз.",
+      "startError": "Не удалось начать вход",
+      "widgetMissing": "Укажите NEXT_PUBLIC_TELEGRAM_BOT_USERNAME и TELEGRAM_BOT_TOKEN в .env, затем в BotFather выполните /setdomain."
+    }
+  },
+  "invite": {
+    "title": "Приглашение",
+    "inboxTitle": "Приглашения",
+    "lead": "Вас пригласили в заметку",
+    "from": "{name} приглашает вас",
+    "fromLead": "{name} пригласил(а) вас в заметку «{title}»",
+    "asRole": "как {role}",
+    "accept": "Присоединиться",
+    "accepting": "Принимаем…",
+    "decline": "Отклонить",
+    "declining": "Отклоняем…",
+    "unavailable": "Приглашение недоступно",
+    "login": "Войти через Telegram",
+    "openNote": "Открыть заметку",
+    "forSomeoneElse": "Это приглашение предназначено другому человеку.",
+    "respondError": "Не удалось ответить на приглашение"
+  },
+  "theme": {
+    "label": "Тема",
+    "light": "Светлая",
+    "dark": "Тёмная",
+    "system": "Авто"
+  },
+  "locale": {
+    "label": "Язык",
+    "ru": "Русский",
+    "en": "English"
+  },
+  "nav": {
+    "openMenu": "Открыть меню",
+    "closeMenu": "Закрыть меню"
+  }
+}

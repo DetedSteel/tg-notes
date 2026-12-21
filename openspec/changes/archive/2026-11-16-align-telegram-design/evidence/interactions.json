@@ -1,0 +1,129 @@
+{
+  "host": {
+    "--background": "#111122",
+    "--surface": "#223344",
+    "--link": "#aabbcc",
+    "--accent": "#eeeeee",
+    "--accent-foreground": "#000000",
+    "--danger": "#ee6666"
+  },
+  "native": {
+    "header": "#223344",
+    "background": "#111122",
+    "bottom": "#111122"
+  },
+  "safeArea": {
+    "top": "32px",
+    "bottom": "14px"
+  },
+  "reset": {
+    "surface": "",
+    "accent": "#abcdef"
+  },
+  "shortHexFallback": true,
+  "menuFocus": true,
+  "failure": true,
+  "creation": true,
+  "resize": true,
+  "contrast": [
+    {
+      "mode": "light",
+      "text": 14.145647573274223,
+      "muted": 4.840731622059744,
+      "surfaceMuted": 5.2967918568731704,
+      "cta": 5.552059498611147
+    },
+    {
+      "mode": "dark",
+      "text": 17.894540394665484,
+      "muted": 8.54511346670534,
+      "surfaceMuted": 7.435667363225754,
+      "cta": 6.675036134889578
+    }
+  ],
+  "targets320": [
+    {
+      "name": "All",
+      "width": 89,
+      "height": 44
+    },
+    {
+      "name": "Personal",
+      "width": 89,
+      "height": 44
+    },
+    {
+      "name": "Shared",
+      "width": 89,
+      "height": 44
+    },
+    {
+      "name": "New note",
+      "width": 85.5625,
+      "height": 44
+    }
+  ],
+  "targets375": [
+    {
+      "name": "All",
+      "width": 107.328125,
+      "height": 44
+    },
+    {
+      "name": "Personal",
+      "width": 107.328125,
+      "height": 44
+    },
+    {
+      "name": "Shared",
+      "width": 107.34375,
+      "height": 44
+    },
+    {
+      "name": "New note",
+      "width": 85.5625,
+      "height": 44
+    }
+  ],
+  "locale": true,
+  "motion": "1e-05s",
+  "forcedColors": "auto",
+  "backgroundLocked": true,
+  "scrollbar": {
+    "size": "6px",
+    "scroll": true,
+    "keyboard": true,
+    "drag": true
+  },
+  "templates": [
+    "ru:text",
+    "ru:todo",
+    "ru:shopping",
+    "ru:events",
+    "ru:collection",
+    "ru:journal",
+    "ru:finance",
+    "ru:metrics",
+    "ru:habits",
+    "en:text",
+    "en:todo",
+    "en:shopping",
+    "en:events",
+    "en:collection",
+    "en:journal",
+    "en:finance",
+    "en:metrics",
+    "en:habits"
+  ],
+  "chart": {
+    "grid": "#557799",
+    "tooltip": "rgb(34, 51, 68)"
+  },
+  "sharedControls": true,
+  "coarseScrollbar": {
+    "coarse": true,
+    "width": "auto",
+    "color": "auto"
+  },
+  "browser": "157.0.4341.42"
+}

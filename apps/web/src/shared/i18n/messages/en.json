@@ -1,0 +1,464 @@
+{
+  "meta": {
+    "title": "TG Notes",
+    "description": "Shared notes for Telegram Mini App"
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Error",
+    "back": "Back",
+    "confirm": {
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "ok": "OK"
+    },
+    "close": "Close"
+  },
+  "notes": {
+    "brand": "TG Notes",
+    "role": {
+      "owner": "owner",
+      "editor": "editor",
+      "viewer": "viewer"
+    },
+    "list": {
+      "empty": "No notes yet. Create the first one.",
+      "emptyPersonal": "No personal notes — these are notes where you are the only member.",
+      "emptyShared": "No shared notes. Invite someone or accept an invite.",
+      "new": "New note",
+      "previewEmpty": "Empty note",
+      "members": "{count} member(s)",
+      "loadError": "Could not load notes"
+    },
+    "filters": {
+      "aria": "Notes filter",
+      "all": "All",
+      "personal": "Personal",
+      "shared": "Shared"
+    },
+    "create": {
+      "defaultTitle": "New note",
+      "pickTemplate": "Pick a template",
+      "error": "Could not create the note",
+      "hint": "Choose a template to create your note. You can rename it later."
+    },
+    "kinds": {
+      "text": {
+        "name": "Text note",
+        "description": "Plain text with formatting, lists and inline tasks",
+        "defaultTitle": "New note"
+      },
+      "todo": {
+        "name": "To-do list",
+        "description": "Tasks with notes, due dates, assignees and reminders",
+        "defaultTitle": "To-do list"
+      },
+      "shopping": {
+        "name": "Shopping list",
+        "description": "What to buy: quantity, price and a running total",
+        "defaultTitle": "Shopping"
+      },
+      "events": {
+        "name": "Events",
+        "description": "An agenda by day with reminders ahead of time",
+        "defaultTitle": "Events"
+      },
+      "collection": {
+        "name": "Collection",
+        "description": "Films, books, places: status, rating and a link",
+        "defaultTitle": "Collection"
+      },
+      "journal": {
+        "name": "Journal",
+        "description": "Dated entries with a mood",
+        "defaultTitle": "Journal"
+      },
+      "finance": {
+        "name": "Finance",
+        "description": "Expenses by category with a chart and period totals",
+        "defaultTitle": "Budget"
+      },
+      "metrics": {
+        "name": "Metrics",
+        "description": "Weight, distance, sleep: numbers over time on a chart",
+        "defaultTitle": "Metrics"
+      },
+      "habits": {
+        "name": "Habits",
+        "description": "Recurring habits, streaks and a calendar of check-ins",
+        "defaultTitle": "Habits"
+      }
+    },
+    "items": {
+      "add": "Add",
+      "titleLabel": "Title",
+      "titlePlaceholder": "Untitled",
+      "bodyPlaceholder": "Notes, details, links…",
+      "toggleDone": "Mark as done",
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this item?",
+      "moveUp": "Up",
+      "moveDown": "Down",
+      "loadError": "Could not load the items",
+      "dueLabel": "Due",
+      "dueDate": "Date",
+      "dueTime": "Time",
+      "allDay": "All day",
+      "qtyLabel": "Qty",
+      "unitLabel": "Unit",
+      "ratingLabel": "Rating",
+      "rateTo": "Rate {value}",
+      "urlLabel": "Link",
+      "statusLabel": "Status",
+      "assigneeLabel": "Assignee",
+      "assigneeNone": "Unassigned",
+      "categoryLabel": "Category",
+      "categoryNone": "No category",
+      "statuses": {
+        "planned": "Planned",
+        "active": "In progress",
+        "done": "Done"
+      }
+    },
+    "todo": {
+      "empty": "No tasks yet. Add the first one below.",
+      "addPlaceholder": "New task"
+    },
+    "shopping": {
+      "empty": "The list is empty. Add the first item.",
+      "addPlaceholder": "What to buy",
+      "remaining": "Still to buy: {count}",
+      "inCart": "In the cart: {count}"
+    },
+    "events": {
+      "empty": "No events yet. Add the first one.",
+      "addPlaceholder": "New event",
+      "noDate": "No date",
+      "showPast": "Show past",
+      "hidePast": "Hide past"
+    },
+    "collection": {
+      "empty": "The collection is empty. Add the first entry.",
+      "addPlaceholder": "What to add",
+      "filterByStatus": "Filter by status",
+      "all": "All"
+    },
+    "journal": {
+      "empty": "No entries yet. Start with today.",
+      "addPlaceholder": "How was your day",
+      "calendar": "Entry calendar",
+      "written": "{count} of {total} days",
+      "mood": "Mood",
+      "moods": {
+        "great": "Great",
+        "good": "Good",
+        "okay": "Okay",
+        "low": "Low",
+        "bad": "Bad"
+      }
+    },
+    "metrics": {
+      "empty": "No metrics yet. Add the first one.",
+      "addPlaceholder": "Metric name",
+      "add": "Add metric",
+      "noReadings": "No readings",
+      "newReading": "Value",
+      "addReading": "Save reading",
+      "unit": "Unit",
+      "goal": "Goal",
+      "deleteConfirm": "Delete this metric with all its readings?"
+    },
+    "habits": {
+      "empty": "No habits yet. Add the first one.",
+      "addPlaceholder": "Habit name",
+      "add": "Add habit",
+      "streak": "Streak: {count}",
+      "best": "Best: {count}",
+      "progress": "{done} of {target} this period",
+      "markToday": "Mark today",
+      "markedToday": "Marked today",
+      "markDay": "Mark {date}",
+      "unmarkDay": "Unmark {date}",
+      "periodLabel": "Period",
+      "targetLabel": "Times",
+      "periods": {
+        "day": "Per day",
+        "week": "Per week",
+        "month": "Per month"
+      },
+      "deleteConfirm": "Delete this habit with all its marks?"
+    },
+    "reminders": {
+      "add": "Reminder",
+      "edit": "Edit",
+      "remove": "Remove",
+      "save": "Save",
+      "cancel": "Cancel",
+      "paused": "Paused",
+      "frequency": "How often",
+      "date": "Date",
+      "time": "Time",
+      "days": "Days of the week",
+      "monthDay": "Day of the month",
+      "leadMinutes": "Minutes before",
+      "items": "Todos",
+      "itemsHint": "Pick several. Leave empty to remind about every open todo.",
+      "itemsAll": "All open todos",
+      "itemCount": "{count} todos",
+      "untitled": "Untitled",
+      "noteLevel": "Several todos at once",
+      "freq": {
+        "once": "Once",
+        "before": "Ahead of time",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      },
+      "every": {
+        "daily": "Every N days",
+        "weekly": "Every N weeks",
+        "monthly": "Every N months"
+      },
+      "weekdays": {
+        "0": "Sun",
+        "1": "Mon",
+        "2": "Tue",
+        "3": "Wed",
+        "4": "Thu",
+        "5": "Fri",
+        "6": "Sat"
+      },
+      "summary": {
+        "once": "Once",
+        "before": "{minutes} min before",
+        "daily": "Every day at {time}",
+        "dailyEvery": "Every {interval} days at {time}",
+        "weekly": "{days} at {time}",
+        "weeklyEvery": "Every {interval} weeks, {days} at {time}",
+        "monthly": "On the {day}th at {time}",
+        "monthlyEvery": "Every {interval} months, on the {day}th at {time}"
+      }
+    },
+    "finance": {
+      "addExpense": "Add expense",
+      "addOperation": "Add transaction",
+      "editOperation": "Edit transaction",
+      "editRecord": "Edit",
+      "saveChanges": "Save",
+      "backToNote": "Back to note",
+      "expense": "Expense",
+      "income": "Income",
+      "kind": "Transaction type",
+      "color": "Color",
+      "icon": "Icon",
+      "amount": "Amount",
+      "comment": "Comment",
+      "date": "Date",
+      "category": "Category",
+      "noCategory": "No category",
+      "save": "Record",
+      "saveExpense": "Save expense",
+      "saveIncome": "Save income",
+      "total": "Total",
+      "count": "{count} entries",
+      "empty": "No entries in this period",
+      "emptyExpense": "No expenses in this period",
+      "emptyIncome": "No income in this period",
+      "loadError": "Could not load the entries",
+      "deleteConfirm": "Delete this entry?",
+      "account": "Account",
+      "pickAccount": "Pick an account",
+      "manageAccounts": "Accounts",
+      "newAccount": "New account",
+      "addAccount": "Add account",
+      "initialBalance": "Starting balance",
+      "spent": "Spent: {amount}",
+      "received": "Received: {amount}",
+      "balance": "Left: {amount}",
+      "remaining": "Left",
+      "net": "Difference",
+      "deleteAccount": "Delete account",
+      "deleteAccountTitle": "Delete this account?",
+      "deleteAccountConfirm": "Its transactions stay, but lose the link to it.",
+      "interestAccount": "Account type",
+      "interestOff": "Regular",
+      "interestOn": "Deposit",
+      "interestHint": "Interest is recorded automatically — every day, once a month, or at the end of the term.",
+      "interestRate": "Annual rate, %",
+      "interestPayout": "When to credit",
+      "interestPayouts": {
+        "daily": "Every day",
+        "monthly": "Every month",
+        "term": "At term end"
+      },
+      "interestStartsOn": "Start",
+      "interestEndsOn": "End",
+      "interestEndsOnRequired": "A term deposit needs an end date",
+      "interestPending": "Accrued: {amount}",
+      "interestUntil": "until {date}",
+      "interestRateBadge": "{rate}% APR",
+      "interestIncome": "Interest",
+      "interestEditHint": "If the amount does not match the bank, you can correct it. The entry stays marked as interest.",
+      "filterByAccount": "Filter by account",
+      "allAccounts": "All accounts",
+      "filterByMember": "Filter by member",
+      "allMembers": "Everyone",
+      "manageCategories": "Categories",
+      "newCategory": "New category",
+      "addCategory": "Add",
+      "archive": "Archive",
+      "unarchive": "Restore",
+      "deleteCategory": "Delete category",
+      "deleteCategoryTitle": "Delete this category?",
+      "deleteCategoryConfirm": "Its entries stay, without a category.",
+      "byCategory": "By category",
+      "dynamics": "Over time",
+      "recent": "Recent entries",
+      "period": {
+        "day": "Day",
+        "week": "Week",
+        "month": "Month"
+      },
+      "range": {
+        "prev": "Earlier",
+        "next": "Later",
+        "current": "Current period"
+      },
+      "accounts": {
+        "cash": "Cash",
+        "card": "Card"
+      },
+      "categories": {
+        "groceries": "Groceries",
+        "cafe": "Cafe",
+        "transport": "Transport",
+        "home": "Home",
+        "health": "Health",
+        "fun": "Fun",
+        "salary": "Salary",
+        "freelance": "Freelance",
+        "gifts": "Gifts",
+        "investments": "Investments"
+      }
+    },
+    "editor": {
+      "back": "Back to list",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "savedNotified": "Saved · members notified",
+      "notifyMembers": "Notify members about this update",
+      "saveError": "Could not save",
+      "notFound": "Note not found or no access",
+      "titlePlaceholder": "Title",
+      "contentPlaceholder": "Note text. Mention a member with @username",
+      "loadingEditor": "Loading editor…",
+      "remind": "Remind",
+      "remindPick": "Who to remind",
+      "remindAllOpen": "All open todos",
+      "remindError": "Could not send the reminder",
+      "toolbar": {
+        "aria": "Text formatting",
+        "bold": "Bold",
+        "italic": "Italic",
+        "underline": "Underline",
+        "strike": "Strikethrough",
+        "code": "Code",
+        "codeBlock": "Code block",
+        "heading2": "Heading 2",
+        "heading3": "Heading 3",
+        "bulletList": "Bulleted list",
+        "orderedList": "Numbered list",
+        "taskList": "Tasks",
+        "blockquote": "Quote"
+      },
+      "meta": "Role: {role} · members: {count} · updated {date}",
+      "memberLine": "{name} — {role}",
+      "invite": "Invite member",
+      "inviteCopied": "Invite link copied",
+      "inviteError": "Could not create the invite",
+      "inviteLabel": "Invite",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this note?"
+    },
+    "inviteDialog": {
+      "title": "Invite to note",
+      "role": "Invitee role",
+      "usersTitle": "People who use the bot",
+      "usersLead": "Find someone by Telegram username, or pick from people you already share notes with.",
+      "searchPlaceholder": "Username, e.g. @ivan",
+      "loading": "Searching…",
+      "emptyCollaborators": "No collaborators yet. Type the exact username of someone who already started the bot.",
+      "emptySearch": "Nobody found. You need the exact username of someone who already uses the bot.",
+      "invite": "Invite",
+      "alreadyInvited": "Pending",
+      "pendingTitle": "Waiting for a reply",
+      "cancel": "Cancel",
+      "contactsTitle": "Telegram contacts",
+      "contactsLead": "The bot cannot message first. Pick a chat — the invite will be sent as you.",
+      "shareTelegram": "Send in Telegram",
+      "linkTitle": "Link",
+      "linkLead": "For people who are not in Telegram yet, or will get the invite another way.",
+      "copyLink": "Copy link",
+      "copied": "Link copied",
+      "shared": "Open the chat and send the invite",
+      "sent": "Invite sent to {name}. They can join or decline.",
+      "shareText": "Join the note “{title}” in TG Notes",
+      "error": "Could not send the invite"
+    },
+    "workspace": "My notes"
+  },
+  "auth": {
+    "logout": "Log out",
+    "source": {
+      "miniApp": "Mini App",
+      "browser": "Browser"
+    },
+    "login": {
+      "title": "Sign in with Telegram",
+      "submit": "Sign in with Telegram",
+      "waiting": "Waiting for Telegram…",
+      "miniAppFallback": "Mini App sign-in failed — continue through the bot.",
+      "browserHint": "Tap the button below: Telegram will open, confirm in the bot, and this page will let you in automatically.",
+      "waitingMessage": "Confirm sign-in in Telegram. This page will wait for confirmation.",
+      "waitingHint": "The @{bot} bot will open. Tap Start — then return here.",
+      "expired": "The sign-in link expired. Tap the button again.",
+      "startError": "Could not start sign-in",
+      "widgetMissing": "Set NEXT_PUBLIC_TELEGRAM_BOT_USERNAME and TELEGRAM_BOT_TOKEN in .env, then run /setdomain in BotFather."
+    }
+  },
+  "invite": {
+    "title": "Invite",
+    "inboxTitle": "Invites",
+    "lead": "You’ve been invited to the note",
+    "from": "{name} invites you",
+    "fromLead": "{name} invited you to “{title}”",
+    "asRole": "as {role}",
+    "accept": "Join",
+    "accepting": "Joining…",
+    "decline": "Decline",
+    "declining": "Declining…",
+    "unavailable": "Invite is unavailable",
+    "login": "Sign in with Telegram",
+    "openNote": "Open note",
+    "forSomeoneElse": "This invite is for someone else.",
+    "respondError": "Could not respond to the invite"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Auto"
+  },
+  "locale": {
+    "label": "Language",
+    "ru": "Русский",
+    "en": "English"
+  },
+  "nav": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  }
+}

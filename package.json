@@ -1,0 +1,20 @@
+{
+  "name": "tg-notes",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @tg-notes/web",
+    "dev:bot": "npm run dev -w @tg-notes/bot",
+    "build": "npm run build -w @tg-notes/db && npm run build -w @tg-notes/shared && npm run build -w @tg-notes/web && npm run build -w @tg-notes/bot",
+    "db:generate": "npm run generate -w @tg-notes/db",
+    "db:migrate": "npm run migrate -w @tg-notes/db",
+    "db:push": "npm run push -w @tg-notes/db",
+    "lint": "npm run lint -w @tg-notes/web"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,64 @@
+schema: spec-driven
+
+context: |
+  Language: ru
+  All artifacts must be written in ru.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  Project: TG Notes — совместные заметки в Telegram Mini App и браузере.
+  npm workspaces: apps/web (Next.js 15 App Router, React 19, TypeScript),
+  apps/bot (grammY, BullMQ), packages/db (Drizzle, PostgreSQL),
+  packages/shared (DTO, ACL, шаблоны, расписания, финансовые расчёты).
+  Infrastructure: PostgreSQL 16, Redis 7; Node.js >=20.
+  Web: FSD layers _app, _pages, widgets, features, entities, shared;
+  HeroUI v3, Tailwind v4, next-intl (ru/en), next-themes,
+  axios + TanStack Query. Existing frontend guidance: .agents/skills/tg-notes-web/.
+  Authentication: Telegram initData, Login Widget or bot login ticket;
+  signed httpOnly cookie session; roles owner/editor/viewer checked server-side.
+  Durable data and reminder schedules live in PostgreSQL;
+  Redis stores login tickets and the notifications queue.
+  Baseline specs describe observed implementation, not a feature roadmap.
+  Project overview and limitations: openspec/project.md.
+  Для каждого нового изменения OpenSpec до создания артефактов создавай
+  отдельную фича-ветку codex/<change-id> от актуальной main.
+  Продолжай работу в той же ветке. Не коммить напрямую в main.
+
+operations:
+  apply:
+    guidance:
+      - Перед реализацией переключись на ветку codex/<change-id>. Если её ещё нет, создай её от актуальной main.
+
+rules:
+  proposal:
+    - Объяснять пользовательскую проблему, границы изменения и затронутые capabilities.
+  specs:
+    - Использовать SHALL/MUST в требованиях и WHEN/THEN в сценариях.
+    - Различать новое требование и уже реализованное поведение; проверять исходный код.
+    - Для изменений доступа описывать роли, отказ без сессии и отказ без прав.
+  design:
+    - Указывать затронутые workspaces, хранение данных и внешние взаимодействия.
+    - При изменении схемы БД описывать миграцию и совместимость существующих данных.
+  tasks:
+    - Первым шагом указывать проверку текущей ветки и при необходимости создание или выбор фича-ветки codex/<change-id>.
+    - Включать применимые проверки; для web учитывать ru/en, темы и мобильный экран.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
