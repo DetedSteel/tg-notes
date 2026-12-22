@@ -1,0 +1,4 @@
+interface:
+  display_name: "Harness Coder"
+  short_description: "Ведение изменения OpenSpec от требований до PR"
+  default_prompt: "Используй $harness-coder для моей задачи и остановись на ближайшем согласовании."

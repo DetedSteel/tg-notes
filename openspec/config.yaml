@@ -1,4 +1,4 @@
-schema: spec-driven
+schema: harness-coder
 
 context: |
   Language: ru
@@ -18,6 +18,8 @@ context: |
   Redis stores login tickets and the notifications queue.
   Baseline specs describe observed implementation, not a feature roadmap.
   Project overview and limitations: openspec/project.md.
+  Начинай с openspec/specs/project-knowledge/spec.md и сверяй сведения с кодом.
+  Изменения веди через $harness-coder с пятью явными решениями человека.
   Для каждого нового изменения OpenSpec до создания артефактов создавай
   отдельную фича-ветку codex/<change-id> от актуальной main.
   Продолжай работу в той же ветке. Не коммить напрямую в main.
@@ -28,6 +30,8 @@ operations:
       - Перед реализацией переключись на ветку codex/<change-id>. Если её ещё нет, создай её от актуальной main.
 
 rules:
+  requirements:
+    - Проверить действующие спецификации, проектные навыки и источники из базы знаний.
   proposal:
     - Объяснять пользовательскую проблему, границы изменения и затронутые capabilities.
   specs:
@@ -40,25 +44,5 @@ rules:
   tasks:
     - Первым шагом указывать проверку текущей ветки и при необходимости создание или выбор фича-ветки codex/<change-id>.
     - Включать применимые проверки; для web учитывать ru/en, темы и мобильный экран.
-
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
-
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+  verification:
+    - Явно разделять эмуляцию Telegram, тесты с подменённым API и проверки реальной инфраструктуры.

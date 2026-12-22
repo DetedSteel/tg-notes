@@ -1,0 +1,109 @@
+name: harness-coder
+version: 1
+description: SDD с шестью этапами, пятью решениями человека и независимой проверкой до PR
+artifacts:
+  - id: requirements
+    generates: requirements.md
+    description: 1. Анализ требований
+    template: requirements.md
+    instruction: |
+      Analyst по отчёту Explorer отделяет наблюдаемое поведение от цели. Опиши REQ-идентификаторы, ограничения, исключения и открытые решения. Уточнения через Orchestrator.
+    requires: []
+  - id: gate-1
+    generates: gates/1.json
+    description: G1. Решение человека
+    template: gate.json
+    instruction: |
+      Только Orchestrator после явного согласия человека на этап 1 выполняет approve 1 через harness. Нельзя заполнять вручную, пропускать или подтверждать за человека.
+    requires: [requirements]
+  - id: proposal
+    generates: proposal.md
+    description: 2. Границы изменения
+    template: proposal.md
+    instruction: |
+      Analyst перечисляет новые и изменённые capabilities по точным путям. При отсутствии изменений поведения используй skip_specs: true в .openspec.yaml без выдуманных дельт.
+    requires: [gate-1]
+  - id: specs
+    generates: specs/**/spec.md
+    description: 2. Сценарии и критерии приёмки
+    template: spec.md
+    instruction: |
+      Analyst пишет по файлу на capability. Новая capability требует Purpose. Для MODIFIED Requirements скопируй полное действующее требование со всеми сценариями и внеси изменения. Привяжи сценарии к REQ. Проверь необходимость дельты базы знаний.
+    requires: [proposal]
+  - id: gate-2
+    generates: gates/2.json
+    description: G2. Решение человека
+    template: gate.json
+    instruction: |
+      Только Orchestrator после явного согласия человека на этап 2 выполняет approve 2 через harness. Нельзя заполнять вручную, пропускать или подтверждать за человека.
+    requires: [proposal, specs]
+  - id: design
+    generates: design.md
+    description: 3. Техническое решение
+    template: design.md
+    instruction: |
+      Architect сопоставляет варианты с требованиями, обосновывает выбор, проверяет контракты, риски, миграцию и откат.
+    requires: [gate-2]
+  - id: gate-3
+    generates: gates/3.json
+    description: G3. Решение человека
+    template: gate.json
+    instruction: |
+      Только Orchestrator после явного согласия человека на этап 3 выполняет approve 3 через harness. Нельзя заполнять вручную, пропускать или подтверждать за человека.
+    requires: [design]
+  - id: tasks
+    generates: tasks.md
+    description: 4. Зависимости и границы задач
+    template: tasks.md
+    instruction: |
+      Architect задаёт ациклический план с владельцами, областями записи и проверяемым результатом. Одна строка с чекбоксом на задачу. После G4 меняются только отметки выполнения.
+    requires: [gate-3]
+  - id: test-plan
+    generates: test-plan.md
+    description: 4. План независимых проверок
+    template: test-plan.md
+    instruction: |
+      QA покрывает все REQ и сценарии, указывает данные, команды, проверки регрессии и условия блокировки. Сверить с tasks перед G4.
+    requires: [gate-3]
+  - id: gate-4
+    generates: gates/4.json
+    description: G4. Решение человека
+    template: gate.json
+    instruction: |
+      Только Orchestrator после явного согласия человека на этап 4 выполняет approve 4 через harness. Нельзя заполнять вручную, пропускать или подтверждать за человека.
+    requires: [tasks, test-plan]
+  - id: review
+    generates: review.md
+    description: 5. Независимое ревью
+    template: review.md
+    instruction: |
+      Reviewer возвращает отчёт по всему diff относительно базы. Orchestrator сохраняет ответ дословно. PASS допустим только без блокирующих замечаний.
+    requires: [gate-4]
+  - id: verification
+    generates: verification.md
+    description: 5. Независимая приёмка
+    template: verification.md
+    instruction: |
+      QA проверяет ту же ревизию, что Reviewer, прикладывает доказательства по каждому требованию. BLOCKED для недоступной обязательной проверки.
+    requires: [gate-4]
+  - id: gate-5
+    generates: gates/5.json
+    description: G5. Решение человека
+    template: gate.json
+    instruction: |
+      Только Orchestrator после явного согласия человека на этап 5 выполняет approve 5 через harness. Нельзя заполнять вручную, пропускать или подтверждать за человека.
+    requires: [review, verification]
+  - id: delivery
+    generates: delivery.json
+    description: 6. Открытый PR и результат CI
+    template: delivery.json
+    instruction: |
+      Orchestrator после G5 проверяет PR и обязательные проверки на опубликованном HEAD. Запись создаёт только команда finish. Не сливай PR.
+    requires: [gate-5]
+apply:
+  requires: [requirements, proposal, specs, design, tasks, test-plan, gate-4]
+  tracks: tasks.md
+  instruction: |
+    Работай через $harness-coder. До работы проверь status контроллера и G4.
+    Orchestrator делегирует реализацию Developer, ревью Reviewer и приёмку QA.
+    Готовые задачи не заменяют отчёты, G5 и проверку опубликованного PR.

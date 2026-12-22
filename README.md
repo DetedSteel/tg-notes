@@ -4,6 +4,8 @@
 
 ## Документация OpenSpec
 
+[База знаний и карта исходного кода](openspec/specs/project-knowledge/spec.md) · [Разработка через harness-coder](openspec/README.md#разработка-через-harness-coder)
+
 [Контекст проекта, спецификации и порядок работы с изменениями](openspec/README.md).
 Документация фиксирует текущее поведение по исходному коду; проверка формата:
 `openspec validate --all --strict --no-interactive`.

@@ -1,0 +1,47 @@
+{
+  "name": "TG Notes",
+  "language": "ru",
+  "knowledge": "openspec/specs/project-knowledge/spec.md",
+  "context": [
+    "openspec/project.md",
+    "openspec/config.yaml"
+  ],
+  "base": "main",
+  "branchPrefix": "codex/",
+  "remote": "origin",
+  "prBaseUrl": "https://github.com/DetedSteel/tg-notes/pull/",
+  "maxAttempts": 3,
+  "blocking": [
+    "P0",
+    "P1"
+  ],
+  "skills": {
+    "web": "tg-notes-web",
+    "api": "tg-notes-api",
+    "db": "tg-notes-db",
+    "auth": "tg-notes-telegram-auth",
+    "reminders": "tg-notes-reminders"
+  },
+  "checks": {
+    "always": [
+      "openspec validate --all --strict --no-interactive"
+    ],
+    "application": [
+      "npm run build"
+    ],
+    "web": [
+      "npm run lint",
+      "ru/en, светлая и тёмная темы, мобильный экран"
+    ],
+    "db": [
+      "Проверить SQL, совместимость и миграцию на тестовой БД"
+    ],
+    "auth": [
+      "Сессия, отказ без прав и без сессии, роли owner/editor/viewer"
+    ],
+    "harness": [
+      "openspec schema validate harness-coder",
+      "node --test .agents/skills/harness-coder/scripts/harness.test.mjs"
+    ]
+  }
+}
