@@ -9,3 +9,5 @@ dist
 coverage
 apps/web/.env*.local
 *.tsbuildinfo
+openspec/changes/**/delivery.json
+openspec/changes/**/.harness-state.json
