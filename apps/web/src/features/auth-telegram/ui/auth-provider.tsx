@@ -19,6 +19,7 @@ import {
 import {
   getTelegramWebApp,
 } from "@/shared/lib/telegram";
+import { getPreferenceCookie, isEmbeddedWindow, requestPreferenceCookieAccess, setPreferenceCookie } from "@/shared/lib/browser-cookies";
 import {
   isAppLocale,
   localeCookieName,
@@ -29,18 +30,28 @@ type AuthContextValue = {
   user: PublicUser | null;
   loading: boolean;
   isTelegram: boolean;
+  needsCookieAccess: boolean;
   refresh: () => Promise<void>;
+  retryCookieAccess: () => Promise<void>;
   logout: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-function readLocaleCookie() {
-  if (typeof document === "undefined") return null;
-  const match = document.cookie
-    .split("; ")
-    .find((row) => row.startsWith(`${localeCookieName}=`));
-  return match?.split("=")[1] ?? null;
+async function establishTelegramSession(initData: string, unpartitioned = false) {
+  const nextUser = await loginWithWebApp(initData, unpartitioned);
+  const sessionUser = await getMe().catch(() => null);
+  return sessionUser?.id === nextUser.id ? sessionUser : null;
+}
+
+async function activateGrantedStorageAccess() {
+  if (typeof document.requestStorageAccess !== "function") return;
+  try {
+    const permission = await navigator.permissions.query({ name: "storage-access" as PermissionName });
+    if (permission.state === "granted") await requestPreferenceCookieAccess();
+  } catch {
+    // The browser may not support querying this permission.
+  }
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -48,13 +59,37 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<PublicUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [isTelegram, setIsTelegram] = useState(false);
+  const [needsCookieAccess, setNeedsCookieAccess] = useState(false);
 
   const refresh = useCallback(async () => {
     try {
       const nextUser = await getMe();
       setUser(nextUser);
+      if (nextUser) setNeedsCookieAccess(false);
     } catch {
       setUser(null);
+    }
+  }, []);
+
+  const retryCookieAccess = useCallback(async () => {
+    const tg = getTelegramWebApp();
+    if (!tg?.initData) {
+      setNeedsCookieAccess(false);
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // Call directly from the button's user gesture, before awaiting anything else.
+      await requestPreferenceCookieAccess().catch(() => undefined);
+      const nextUser = await establishTelegramSession(tg.initData, true);
+      setUser(nextUser);
+      setNeedsCookieAccess(!nextUser);
+    } catch {
+      setUser(null);
+      setNeedsCookieAccess(true);
+    } finally {
+      setLoading(false);
     }
   }, []);
 
@@ -71,20 +106,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const tg = getTelegramWebApp();
         if (tg?.initData) {
           setIsTelegram(true);
-          const preferred = readLocaleCookie();
+          const preferred = getPreferenceCookie(localeCookieName);
           if (!preferred || !isAppLocale(preferred)) {
             const fromTelegram = localeFromLanguageCode(
               tg.initDataUnsafe?.user?.language_code,
             );
-            if (fromTelegram) {
-              document.cookie = `${localeCookieName}=${fromTelegram}; path=/; max-age=31536000; SameSite=Lax`;
+            if (fromTelegram && setPreferenceCookie(localeCookieName, fromTelegram)) {
               router.refresh();
             }
           }
 
           try {
-            const nextUser = await loginWithWebApp(tg.initData);
-            if (!cancelled) setUser(nextUser);
+            let sessionUser = await establishTelegramSession(tg.initData);
+            if (cancelled) return;
+
+            if (!sessionUser && isEmbeddedWindow()) {
+              await activateGrantedStorageAccess();
+              if (cancelled) return;
+              sessionUser = await establishTelegramSession(tg.initData, true).catch(() => null);
+            }
+
+            if (cancelled) return;
+            setUser(sessionUser);
+            setNeedsCookieAccess(!sessionUser && isEmbeddedWindow());
             return;
           } catch {
             // Mini App auth failed — fall back to cookie session / login page
@@ -106,8 +150,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [refresh, router]);
 
   const value = useMemo(
-    () => ({ user, loading, isTelegram, refresh, logout }),
-    [user, loading, isTelegram, refresh, logout],
+    () => ({ user, loading, isTelegram, needsCookieAccess, refresh, retryCookieAccess, logout }),
+    [user, loading, isTelegram, needsCookieAccess, refresh, retryCookieAccess, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

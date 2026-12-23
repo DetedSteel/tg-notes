@@ -10,10 +10,10 @@ export async function logoutRequest() {
   await http.delete("/auth/me");
 }
 
-export async function loginWithWebApp(initData: string) {
+export async function loginWithWebApp(initData: string, unpartitioned = false) {
   const { data } = await http.post<{ user: PublicUser }>(
     "/auth/telegram/webapp",
-    { initData },
+    { initData, unpartitioned },
   );
   return data.user;
 }

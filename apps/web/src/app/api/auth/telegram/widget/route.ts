@@ -20,7 +20,7 @@ export async function POST(req: Request) {
     const data = validateLoginWidget(body);
     const session = await issueSession(data);
     const res = NextResponse.json({ user: session.user });
-    return applySessionCookie(res, session.token);
+    return applySessionCookie(res, session.token, req.headers);
   } catch (err) {
     const message = err instanceof Error ? err.message : "Auth failed";
     return NextResponse.json({ error: message }, { status: 401 });

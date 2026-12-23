@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { consumeLoginTicket, readLoginTicket } from "@/shared/lib/login-ticket";
 import { issueSession } from "@/shared/lib/complete-login";
 import { applySessionCookie } from "@/shared/lib/session";
+import { getLocalPath } from "@/shared/lib/local-path";
 
 export async function GET(req: Request) {
   const token = new URL(req.url).searchParams.get("token");
@@ -30,7 +31,7 @@ export async function GET(req: Request) {
   const res = NextResponse.json({
     status: "confirmed",
     user: session.user,
-    next: consumed.next ?? "/",
+    next: getLocalPath(consumed.next),
   });
-  return applySessionCookie(res, session.token);
+  return applySessionCookie(res, session.token, req.headers);
 }

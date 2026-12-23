@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SegmentedControl } from "@/shared/ui";
+import { setPreferenceCookie } from "@/shared/lib/browser-cookies";
 import { useLocale, useTranslations } from "next-intl";
 import {
   isAppLocale,
@@ -22,8 +23,7 @@ export function LocaleSwitcher() {
   }, []);
 
   function setLocale(next: AppLocale) {
-    document.cookie = `${localeCookieName}=${next}; path=/; max-age=31536000; SameSite=Lax`;
-    router.refresh();
+    if (setPreferenceCookie(localeCookieName, next)) router.refresh();
   }
 
   if (!mounted) {

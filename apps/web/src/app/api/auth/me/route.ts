@@ -16,8 +16,7 @@ export async function GET(req: Request) {
   });
 
   if (!user) {
-    await clearSessionCookie();
-    return NextResponse.json({ user: null }, { status: 401 });
+    return clearSessionCookie(NextResponse.json({ user: null }, { status: 401 }), req.headers);
   }
 
   await rememberTimezone(
@@ -39,7 +38,6 @@ export async function GET(req: Request) {
   });
 }
 
-export async function DELETE() {
-  await clearSessionCookie();
-  return NextResponse.json({ ok: true });
+export async function DELETE(req: Request) {
+  return clearSessionCookie(NextResponse.json({ ok: true }), req.headers);
 }

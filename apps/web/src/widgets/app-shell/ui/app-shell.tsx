@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Button, Modal } from "@heroui/react";
+import { useEffect, useState } from "react";
+import { Button, Drawer } from "@heroui/react";
 import { useTranslations } from "next-intl";
 import { SafeArea } from "@/shared/ui";
 import { AppSidebar } from "./app-sidebar";
@@ -29,6 +29,17 @@ export function AppShell({
   const t = useTranslations();
   const [menuOpen, setMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    function closeAtDesktop() {
+      if (desktop.matches) setMenuOpen(false);
+    }
+    closeAtDesktop();
+    desktop.addEventListener("change", closeAtDesktop);
+    return () => desktop.removeEventListener("change", closeAtDesktop);
+  }, [menuOpen]);
+
   return (
     <SafeArea className="bg-background">
       <div className="flex bg-background min-h-[calc(100dvh-var(--safe-top)-var(--safe-bottom))]">
@@ -36,29 +47,26 @@ export function AppShell({
           <AppSidebar />
         </aside>
 
-        <Modal isOpen={menuOpen} onOpenChange={setMenuOpen}>
-          <Modal.Backdrop>
-            <Modal.Container size="sm" scroll="inside">
-              <Modal.Dialog>
-                <Modal.CloseTrigger aria-label={t("nav.closeMenu")} />
-                <Modal.Header><Modal.Heading>{t("notes.brand")}</Modal.Heading></Modal.Header>
-                <Modal.Body><AppSidebar onNavigate={() => setMenuOpen(false)} /></Modal.Body>
-              </Modal.Dialog>
-            </Modal.Container>
-          </Modal.Backdrop>
-        </Modal>
-
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="sticky top-[var(--safe-top)] z-20 flex items-center gap-2 border-b border-separator bg-[var(--header)] px-3 py-2 md:hidden">
-            <Button
-              isIconOnly
-              variant="ghost"
-              className="min-h-11 min-w-11"
-              aria-label={t("nav.openMenu")}
-              onPress={() => setMenuOpen(true)}
-            >
-              <MenuIcon />
-            </Button>
+            <Drawer isOpen={menuOpen} onOpenChange={setMenuOpen}>
+              <Button isIconOnly variant="ghost" className="min-h-11 min-w-11" aria-label={t("nav.openMenu")}>
+                <MenuIcon />
+              </Button>
+              <Drawer.Backdrop className="app-menu-viewport">
+                <Drawer.Content placement="left" className="app-menu-viewport">
+                  <Drawer.Dialog className="app-menu-panel">
+                    <Drawer.Header className="relative min-h-11 shrink-0 justify-center pl-3 pr-14">
+                      <Drawer.Heading className="text-xl font-extrabold tracking-wide">{t("notes.brand")}</Drawer.Heading>
+                      <Drawer.CloseTrigger className="!top-0 !right-1 min-h-11 min-w-11" aria-label={t("nav.closeMenu")} />
+                    </Drawer.Header>
+                    <Drawer.Body className="!m-0 !p-0 text-foreground">
+                      <AppSidebar onNavigate={() => setMenuOpen(false)} />
+                    </Drawer.Body>
+                  </Drawer.Dialog>
+                </Drawer.Content>
+              </Drawer.Backdrop>
+            </Drawer>
             <p className="m-0 truncate text-base font-extrabold tracking-wide">
               {t("notes.brand")}
             </p>
