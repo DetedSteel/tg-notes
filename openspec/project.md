@@ -75,7 +75,9 @@ npm run dev
 
 После редактирования схемы: `npm run db:generate`, просмотреть SQL и снапшоты в `packages/db/drizzle`, затем `npm run db:migrate`. `npm run db:push` предназначен для экспериментов: он не заменяет историю миграций общей базы. Baseline `0000_baseline` рассчитан также на ранее созданную через push базу.
 
-`npm run build` собирает db → shared → web → bot; `npm run lint` проверяет web. Отдельного корневого `test`-скрипта нет. `scripts/check-auth.ts` содержит старый импорт `apps/web/src/lib/telegram-auth.ts`; текущий модуль расположен в `src/shared/lib`. Этот скрипт нельзя считать рабочей проверкой без исправления.
+`npm run build` собирает db → shared → web → bot; `npm run lint` проверяет web. `scripts/check-auth.ts` содержит старый импорт `apps/web/src/lib/telegram-auth.ts`; текущий модуль расположен в `src/shared/lib`. Этот скрипт нельзя считать рабочей проверкой без исправления.
+
+Для запуска регрессионных тестов Jest из корня репозитория выполните `npm ci`, затем `npm test`. Набор проверяет разбор текста, сериализацию документов TipTap, назначение ID, извлечение и отметку встроенных задач в `packages/shared/src/note-content.ts` на примерах данных в памяти. Сборка приложения, PostgreSQL, Redis и Telegram для этого запуска не требуются. Проверки редактора, HTTP API, прав доступа, хранения данных и доставки уведомлений выполняются отдельно. GitHub Actions запускает те же команды на Node.js 20.x при открытии, повторном открытии и обновлении PR в `main`, а также при push в `main`.
 
 Для этой документации применяется `openspec validate --all --strict --no-interactive`. Проверка формата спецификаций не заменяет build, lint и интеграционные проверки авторизации, БД и Telegram.
 

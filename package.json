@@ -12,9 +12,16 @@
     "db:generate": "npm run generate -w @tg-notes/db",
     "db:migrate": "npm run migrate -w @tg-notes/db",
     "db:push": "npm run push -w @tg-notes/db",
-    "lint": "npm run lint -w @tg-notes/web"
+    "lint": "npm run lint -w @tg-notes/web",
+    "test": "jest --runInBand --verbose"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "@jest/globals": "30.5.2",
+    "jest": "30.5.2",
+    "ts-jest": "29.4.15",
+    "typescript": "5.9.3"
   }
 }
