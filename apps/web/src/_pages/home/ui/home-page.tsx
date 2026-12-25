@@ -34,10 +34,12 @@ export function HomePage() {
 
   return (
     <AppShell>
-      <h1 className="mt-0 mb-6 text-2xl font-semibold">{tNotes("workspace")}</h1>
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <NotesFilterControl value={filter} onChange={setFilter} />
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <h1 className="m-0 text-xl font-semibold sm:text-2xl">{tNotes("workspace")}</h1>
         <CreateNoteButton />
+      </div>
+      <div className="mb-4 flex">
+        <NotesFilterControl value={filter} onChange={setFilter} />
       </div>
       <IncomingInvites />
       <NotesList filter={filter} />

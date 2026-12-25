@@ -8,13 +8,14 @@ import { useTranslations } from "next-intl";
 import { useAuth } from "./auth-provider";
 import { createLoginLink, getLoginStatus } from "../api/auth";
 import { getApiErrorMessage } from "@/shared/api/http";
+import { getLocalPath } from "@/shared/lib/local-path";
 
 export function TelegramLoginButton() {
   const t = useTranslations("auth.login");
   const router = useRouter();
   const search = useSearchParams();
   const { refresh } = useAuth();
-  const next = search.get("next") || "/";
+  const next = getLocalPath(search.get("next"));
   const existingToken = search.get("login_token");
   const botUsername = (
     process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME ?? "bot"
@@ -43,9 +44,7 @@ export function TelegramLoginButton() {
     if (status === "confirmed") {
       void refresh().then(() => {
         router.replace(
-          typeof statusQuery.data?.next === "string"
-            ? statusQuery.data.next
-            : next,
+          getLocalPath(statusQuery.data?.next ?? next),
         );
         router.refresh();
       });

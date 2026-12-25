@@ -421,6 +421,9 @@
       "submit": "Sign in with Telegram",
       "waiting": "Waiting for Telegram…",
       "miniAppFallback": "Mini App sign-in failed — continue through the bot.",
+      "cookieAccessHint": "Your browser is blocking the session cookie inside Telegram Web. Allow cookie access for the app and try signing in again, or open the app in a separate tab.",
+      "cookieAccessRetry": "Allow cookies and retry sign-in",
+      "openInBrowser": "Open in separate tab",
       "browserHint": "Tap the button below: Telegram will open, confirm in the bot, and this page will let you in automatically.",
       "waitingMessage": "Confirm sign-in in Telegram. This page will wait for confirmation.",
       "waitingHint": "The @{bot} bot will open. Tap Start — then return here.",
@@ -459,6 +462,14 @@
   },
   "nav": {
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "menu": "App menu",
+    "workspace": "Workspace",
+    "today": "Today",
+    "tasks": "My tasks",
+    "calendar": "Calendar",
+    "invites": "Invitations",
+    "reminders": "Reminders",
+    "inDevelopment": "Feature in development"
   }
 }

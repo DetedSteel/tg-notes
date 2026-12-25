@@ -1,4 +1,6 @@
 import axios, { isAxiosError } from "axios";
+import { embeddedSessionHeader } from "@/shared/config/session";
+import { isEmbeddedWindow } from "@/shared/lib/browser-cookies";
 
 export const http = axios.create({
   baseURL: "/api",
@@ -13,6 +15,7 @@ export const http = axios.create({
  */
 http.interceptors.request.use((config) => {
   if (typeof window === "undefined") return config;
+  if (isEmbeddedWindow()) config.headers.set(embeddedSessionHeader, "1");
   try {
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     if (zone) config.headers.set("X-Timezone", zone);

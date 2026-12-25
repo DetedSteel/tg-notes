@@ -8,6 +8,7 @@ import { createElement, useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { AuthProvider } from "@/features/auth-telegram";
 import { ConfirmDialogProvider } from "@/shared/ui";
+import { setPreferenceCookie } from "@/shared/lib/browser-cookies";
 import {
   applyAppSchemeToTelegram,
   applyColorScheme,
@@ -105,8 +106,7 @@ function TimeZoneSync({ timeZone }: { timeZone: string }) {
     const sync = () => {
       const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
       if (!detected || detected === timeZone) return;
-      document.cookie = `${timeZoneCookieName}=${detected}; path=/; max-age=31536000; SameSite=Lax`;
-      router.refresh();
+      if (setPreferenceCookie(timeZoneCookieName, detected)) router.refresh();
     };
 
     sync();
