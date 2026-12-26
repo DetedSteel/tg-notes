@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 import path from "node:path";
 import createNextIntlPlugin from "next-intl/plugin";
 
@@ -17,4 +18,10 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withNextIntl(nextConfig);
+export default function config(phase: string) {
+  return withNextIntl({
+    ...nextConfig,
+    // Building production must not replace chunks served by a running dev server.
+    distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
+  });
+}
