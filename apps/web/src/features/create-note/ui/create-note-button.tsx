@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { Button } from "@heroui/react";
 import { useTranslations } from "next-intl";
 import type { NoteKind } from "@tg-notes/shared";
@@ -19,7 +18,6 @@ export function CreateNoteButton({
 } = {}) {
   const inFlight = useRef(false);
   const t = useTranslations("notes");
-  const router = useRouter();
   const createNote = useCreateNote();
   const [pickerOpen, setPickerOpen] = useState(false);
   const [pendingKind, setPendingKind] = useState<NoteKind | null>(null);
@@ -55,10 +53,10 @@ export function CreateNoteButton({
           inFlight.current = true;
           setPendingKind(kind);
           createNote.mutate(kind, {
-            onSuccess: (note) => {
+            onSuccess: () => {
               setPickerOpen(false);
+              setPendingKind(null);
               onCreated?.();
-              router.push(`/notes/${note.id}`);
             },
             onError: () => setPendingKind(null),
             onSettled: () => { inFlight.current = false; },
