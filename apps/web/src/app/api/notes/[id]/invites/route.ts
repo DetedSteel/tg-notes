@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { eq, noteInvites, users } from "@tg-notes/db";
-import type { MemberRole } from "@tg-notes/shared";
+import { and, eq, lte, noteInvites, or, users } from "@tg-notes/db";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 import { db } from "@/shared/lib/db";
@@ -10,7 +9,6 @@ import { enqueueNotification } from "@/shared/lib/queue";
 import { inviteUrls } from "@/shared/lib/invite-urls";
 import {
   findReusableLinkInvite,
-  findPendingPersonalInvite,
   findUserByUsername,
   hasMembership,
   listPendingInvitesForNote,
@@ -44,7 +42,11 @@ export async function POST(req: Request, ctx: Ctx) {
   const { access, error } = await requireNoteAccess(id, "manage");
   if (error) return error;
 
-  const body = createInviteSchema.parse(await req.json().catch(() => ({})));
+  const parsed = createInviteSchema.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid invitation" }, { status: 400 });
+  }
+  const body = parsed.data;
   const actor = await db().query.users.findFirst({
     where: eq(users.id, access.userId),
   });
@@ -95,13 +97,6 @@ export async function POST(req: Request, ctx: Ctx) {
         { status: 409 },
       );
     }
-    const pending = await findPendingPersonalInvite(db(), id, invitedUser.id);
-    if (pending) {
-      return NextResponse.json(
-        { error: "User is already invited" },
-        { status: 409 },
-      );
-    }
   }
 
   const token = nanoid(24);
@@ -111,18 +106,33 @@ export async function POST(req: Request, ctx: Ctx) {
       ? new Date(Date.now() + 14 * 24 * 3600_000)
       : null;
 
-  const [invite] = await db()
-    .insert(noteInvites)
-    .values({
-      noteId: id,
-      token,
-      role: body.role as MemberRole,
-      createdById: access.userId,
-      invitedUserId: invitedUser?.id ?? null,
-      invitedTelegramId: invitedUser?.telegramId ?? null,
-      expiresAt,
-    })
-    .returning();
+  const values = {
+    noteId: id,
+    token,
+    role: body.role,
+    createdById: access.userId,
+    invitedUserId: invitedUser?.id ?? null,
+    invitedTelegramId: invitedUser?.telegramId ?? null,
+    expiresAt,
+  };
+  const [invite] = invitedUser
+    ? await db().transaction(async (tx) => {
+        // Both partial unique indexes include expired pending invitations.
+        await tx.delete(noteInvites).where(and(
+          eq(noteInvites.noteId, id),
+          eq(noteInvites.status, "pending"),
+          lte(noteInvites.expiresAt, new Date()),
+          or(
+            eq(noteInvites.invitedUserId, invitedUser.id),
+            eq(noteInvites.invitedTelegramId, invitedUser.telegramId),
+          ),
+        ));
+        return tx.insert(noteInvites).values(values).onConflictDoNothing().returning();
+      })
+    : await db().insert(noteInvites).values(values).returning();
+  if (!invite) {
+    return NextResponse.json({ error: "User is already invited" }, { status: 409 });
+  }
 
   let notified = false;
   if (invitedUser) {

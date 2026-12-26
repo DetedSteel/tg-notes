@@ -3,6 +3,7 @@ import "server-only";
 import {
   and,
   eq,
+  gt,
   inArray,
   isNull,
   ne,
@@ -65,7 +66,7 @@ export function inviteKindOf(invite: {
 }
 
 export function isInviteExpired(expiresAt: Date | null) {
-  return !!expiresAt && expiresAt.getTime() < Date.now();
+  return !!expiresAt && expiresAt.getTime() <= Date.now();
 }
 
 export function canRespondToInvite(
@@ -154,20 +155,6 @@ export async function hasMembership(
   return !!row;
 }
 
-export async function findPendingPersonalInvite(
-  database: Db,
-  noteId: string,
-  userId: string,
-) {
-  return database.query.noteInvites.findFirst({
-    where: and(
-      eq(noteInvites.noteId, noteId),
-      eq(noteInvites.invitedUserId, userId),
-      eq(noteInvites.status, "pending"),
-    ),
-  });
-}
-
 export async function findReusableLinkInvite(
   database: Db,
   noteId: string,
@@ -215,6 +202,7 @@ export async function searchInviteCandidates(
       and(
         eq(noteInvites.noteId, opts.noteId),
         eq(noteInvites.status, "pending"),
+        or(isNull(noteInvites.expiresAt), gt(noteInvites.expiresAt, new Date())),
       ),
     );
   const pendingIds = new Set(
@@ -302,9 +290,7 @@ export async function listPendingInvitesForNote(database: Db, noteId: string) {
     with: { note: true, invitedUser: true, createdBy: true },
     orderBy: (table, { desc }) => [desc(table.createdAt)],
   });
-  return rows.filter(
-    (row) => inviteKindOf(row) === "user" && !isInviteExpired(row.expiresAt),
-  );
+  return rows.filter((row) => inviteKindOf(row) === "user");
 }
 
 export async function listIncomingInvites(

@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { Button, Input, Modal } from "@heroui/react";
 import { useTranslations } from "next-intl";
-import type { InviteCandidateDto, MemberRole } from "@tg-notes/shared";
 import {
   useCancelInvite,
   useCreateInvite,
@@ -12,6 +11,7 @@ import {
 } from "@/entities/invite";
 import { getApiErrorMessage } from "@/shared/api/http";
 import { SegmentedControl, LinkIcon, UserIcon } from "@/shared/ui";
+import { inviteLifetime } from "../lib/invite-lifetime";
 import { shareInviteLink } from "../lib/share-invite";
 
 function personLabel(person: {
@@ -42,6 +42,14 @@ export function InviteDialog({
   const [role, setRole] = useState<"editor" | "viewer">("editor");
   const [status, setStatus] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [now, setNow] = useState(Date.now);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    setNow(Date.now());
+    const timer = window.setInterval(() => setNow(Date.now()), 30_000);
+    return () => window.clearInterval(timer);
+  }, [isOpen]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setDebounced(query.trim()), 250);
@@ -67,12 +75,12 @@ export function InviteDialog({
     setStatus(getApiErrorMessage(error, t("error")));
   };
 
-  const invitePerson = (person: InviteCandidateDto) => {
-    setBusyId(person.id);
+  const invitePerson = (userId: string, name: string, inviteRole = role) => {
+    setBusyId(userId);
     create.mutate(
-      { kind: "user", userId: person.id, role },
+      { kind: "user", userId, role: inviteRole },
       {
-        onSuccess: () => setStatus(t("sent", { name: personLabel(person) })),
+        onSuccess: () => setStatus(t("sent", { name })),
         onError: showError,
         onSettled: () => setBusyId(null),
       },
@@ -156,38 +164,44 @@ export function InviteDialog({
                       {debounced ? t("emptySearch") : t("emptyCollaborators")}
                     </p>
                   ) : (
-                    people.data?.map((person) => (
-                      <div
-                        key={person.id}
-                        className="flex min-h-11 items-center gap-2 rounded-xl px-1"
-                      >
-                        {person.photoUrl ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={person.photoUrl}
-                            alt=""
-                            className="size-8 shrink-0 rounded-full object-cover"
-                          />
-                        ) : (
-                          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-background text-muted">
-                            <UserIcon />
-                          </span>
-                        )}
-                        <span className="min-w-0 flex-1 break-words text-sm">
-                          {personLabel(person)}
-                        </span>
-                        <Button
-                          size="sm"
-                          variant={person.invited ? "ghost" : "outline"}
-                          className="min-h-11 shrink-0"
-                          isDisabled={person.invited}
-                          isPending={busyId === person.id}
-                          onPress={() => invitePerson(person)}
+                    people.data?.map((person) => {
+                      const existing = pending.data?.find((item) => item.invitedUserId === person.id);
+                      const invited = existing
+                        ? !existing.expiresAt || Date.parse(existing.expiresAt) > now
+                        : person.invited;
+                      return (
+                        <div
+                          key={person.id}
+                          className="flex min-h-11 items-center gap-2 rounded-xl px-1"
                         >
-                          {person.invited ? t("alreadyInvited") : t("invite")}
-                        </Button>
-                      </div>
-                    ))
+                          {person.photoUrl ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={person.photoUrl}
+                              alt=""
+                              className="size-8 shrink-0 rounded-full object-cover"
+                            />
+                          ) : (
+                            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-background text-muted">
+                              <UserIcon />
+                            </span>
+                          )}
+                          <span className="min-w-0 flex-1 break-words text-sm">
+                            {personLabel(person)}
+                          </span>
+                          <Button
+                            size="sm"
+                            variant={invited ? "ghost" : "outline"}
+                            className="min-h-11 shrink-0"
+                            isDisabled={invited || create.isPending}
+                            isPending={busyId === person.id}
+                            onPress={() => invitePerson(person.id, personLabel(person))}
+                          >
+                            {invited ? t("alreadyInvited") : t("invite")}
+                          </Button>
+                        </div>
+                      );
+                    })
                   )}
                 </div>
               </section>
@@ -198,29 +212,48 @@ export function InviteDialog({
                     {t("pendingTitle")}
                   </h3>
                   <ul className="m-0 flex list-none flex-col gap-2 p-0">
-                    {pending.data?.map((invite) => (
-                      <li
-                        key={invite.id}
-                        className="flex min-h-11 items-center justify-between gap-2"
-                      >
-                        <span className="min-w-0 break-words text-sm text-muted">
-                          {invite.invitedName}
-                          {invite.invitedUsername
-                            ? ` (@${invite.invitedUsername})`
-                            : ""}{" "}
-                          · {tRole(invite.role as MemberRole)}
-                        </span>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          className="min-h-11 shrink-0"
-                          isPending={cancel.isPending}
-                          onPress={() => cancel.mutate(invite.id)}
+                    {pending.data?.map((invite) => {
+                      const { invitedUserId, role: originalRole, expiresAt } = invite;
+                      const lifetime = inviteLifetime(expiresAt, now);
+                      const expired = lifetime.key === "expired";
+                      const name = invite.invitedName || invite.invitedUsername || "—";
+                      return (
+                        <li
+                          key={invite.id}
+                          className="flex min-h-11 flex-wrap items-center justify-between gap-2"
                         >
-                          {t("cancel")}
-                        </Button>
-                      </li>
-                    ))}
+                          <span className="min-w-0 flex-[1_1_10rem] break-words text-sm">
+                            {name}
+                            {invite.invitedName && invite.invitedUsername
+                              ? ` (@${invite.invitedUsername})`
+                              : ""}{" "}
+                            · {tRole(originalRole)}
+                            <span className="block text-muted">
+                              {t(lifetime.key, lifetime.values)}
+                            </span>
+                          </span>
+                          {expired && invitedUserId && originalRole !== "owner" && (
+                            <Button size="sm" variant="outline" className="min-h-11"
+                              isDisabled={create.isPending || cancel.isPending}
+                              isPending={busyId === invitedUserId}
+                              onPress={() => invitePerson(invitedUserId, name, originalRole)}
+                            >
+                              {t("resend")}
+                            </Button>
+                          )}
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="min-h-11 shrink-0"
+                            isPending={cancel.isPending}
+                            isDisabled={create.isPending}
+                            onPress={() => cancel.mutate(invite.id)}
+                          >
+                            {expired ? t("remove") : t("cancel")}
+                          </Button>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </section>
               )}
